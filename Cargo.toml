@@ -8,3 +8,5 @@ crate-type = ["cdylib", "lib"]
 
 [dependencies]
 solana-program = "2"
+solana-client = "2"
+solana-sdk = "2"
