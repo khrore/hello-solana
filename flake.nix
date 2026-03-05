@@ -5,6 +5,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-25.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -13,6 +14,7 @@
       self,
       fenix,
       nixpkgs,
+      nixpkgs-stable,
       flake-utils,
     }:
     flake-utils.lib.eachDefaultSystem (
@@ -21,6 +23,9 @@
         pkgs = import nixpkgs {
           inherit system;
           overlays = [ fenix.overlays.default ];
+        };
+        pkgs-stable = import nixpkgs-stable {
+          inherit system;
         };
       in
       {
@@ -34,8 +39,8 @@
               "rustfmt"
             ])
             pkgs.rust-analyzer-nightly
-            pkgs.solana-cli
-            pkgs.anchor
+            pkgs-stable.solana-cli
+            pkgs-stable.anchor
           ];
         };
       }
