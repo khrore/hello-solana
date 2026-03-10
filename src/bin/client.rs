@@ -1,3 +1,5 @@
+use std::{error::Error, path::PathBuf, str::FromStr};
+
 use solana_client::rpc_client::RpcClient;
 use solana_sdk::{
     commitment_config::CommitmentConfig,
@@ -7,7 +9,6 @@ use solana_sdk::{
     signature::{Signer, read_keypair_file},
     transaction::Transaction,
 };
-use std::{error::Error, path::PathBuf, str::FromStr};
 
 const DEFAULT_RPC_URL: &str = "http://127.0.0.1:8899";
 

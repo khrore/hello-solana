@@ -34,9 +34,11 @@
             (pkgs.fenix.complete.withComponents [
               "cargo"
               "clippy"
+              "rustfmt"
+            ])
+            (pkgs.fenix.stable.withComponents [
               "rust-src"
               "rustc"
-              "rustfmt"
             ])
             pkgs.rust-analyzer-nightly
             pkgs-stable.solana-cli
