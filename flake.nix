@@ -35,8 +35,6 @@
               "cargo"
               "clippy"
               "rustfmt"
-            ])
-            (pkgs.fenix.stable.withComponents [
               "rust-src"
               "rustc"
             ])

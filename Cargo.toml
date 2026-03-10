@@ -2,6 +2,11 @@
 name = "hello_solana_program"
 version = "0.1.0"
 edition = "2024"
+description = "Minimal Solana program and client example."
+license = "MIT"
+readme = "README.md"
+keywords = ["solana", "program", "client"]
+categories = ["cryptography::cryptocurrencies"]
 
 [lib]
 crate-type = ["cdylib", "lib"]
@@ -45,6 +50,11 @@ unit-bindings = "warn"
 variant-size-differences = "warn"
 # Использование скрытых параметров времени жизни
 elided-lifetimes-in-paths = "warn"
+# Разрешенные значения cfg, используемые макросами Solana entrypoint
+unexpected_cfgs = { level = "warn", check-cfg = [
+    'cfg(target_os, values("solana"))',
+    'cfg(feature, values("custom-heap", "custom-panic"))',
+] }
 # Пересылка предупреждений от линкера
 linker-messages = "warn"
 # Отсутствие реализаций `fmt::Debug` для публичных типов
@@ -130,6 +140,9 @@ suspicious = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
 
 # Индивидуальная конфигурация правил Clippy
+
+# Метаданные публикации не заданы полностью, так как репозиторий для этого учебного проекта не объявлен.
+cargo_common_metadata = { level = "allow" }
 
 # Nursery группа
 #
