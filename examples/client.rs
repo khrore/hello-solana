@@ -24,7 +24,8 @@ use solana_sdk::{
 /// Default local validator RPC endpoint.
 const DEFAULT_RPC_URL: &str = "http://127.0.0.1:8899";
 /// Expected invocation syntax for the example client.
-const USAGE: &str = "Usage: cargo run --bin client -- <PROGRAM_ID> [RPC_URL] [KEYPAIR_PATH]";
+const USAGE: &str =
+    "Usage: cargo run --features client --bin client -- <PROGRAM_ID> [RPC_URL] [KEYPAIR_PATH]";
 
 /// Resolves the default keypair path from the current user's home directory.
 fn default_keypair_path() -> PathBuf {

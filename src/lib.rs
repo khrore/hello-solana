@@ -1,10 +1,8 @@
 //! Minimal Solana program entrypoint that logs a greeting when invoked.
 
-use solana_client as _;
 use solana_program::{
     account_info::AccountInfo, entrypoint, entrypoint::ProgramResult, msg, pubkey::Pubkey,
 };
-use solana_sdk as _;
 
 entrypoint!(process_instruction);
 
